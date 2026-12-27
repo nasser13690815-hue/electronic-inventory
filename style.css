@@ -51,41 +51,63 @@ body {
   cursor: pointer;
 }
 
-/* صفحه اصلی - شبکه دسته‌ها */
+/* ========== صفحه اصلی - شبکه دسته‌ها (شبیه عکس) ========== */
+#home-screen .header {
+  background: #4caf50;
+  padding: 18px;
+}
+
 .categories-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
-  padding: 16px;
+  padding: 14px;
 }
 
 .category-card {
-  background: white;
-  border-radius: 16px;
-  padding: 14px 8px;
+  border-radius: 18px;
+  padding: 18px 8px;
   text-align: center;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
   cursor: pointer;
   transition: 0.2s;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .category-card:active {
   transform: scale(0.96);
 }
 
-.category-card img {
-  width: 52px;
-  height: 52px;
-  object-fit: contain;
-  margin-bottom: 8px;
-}
-
 .category-card span {
   display: block;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: bold;
   color: #c0392b;
+  margin-top: 6px;
 }
+
+/* رنگ‌های مختلف برای کارت‌ها */
+.category-card:nth-child(1)  { background: linear-gradient(135deg, #fff9c4, #ffe082); }
+.category-card:nth-child(2)  { background: linear-gradient(135deg, #bbdefb, #90caf9); }
+.category-card:nth-child(3)  { background: linear-gradient(135deg, #f8bbd0, #f48fb1); }
+.category-card:nth-child(4)  { background: linear-gradient(135deg, #ffccbc, #ffab91); }
+.category-card:nth-child(5)  { background: linear-gradient(135deg, #c8e6c9, #a5d6a7); }
+.category-card:nth-child(6)  { background: linear-gradient(135deg, #e1bee7, #ce93d8); }
+.category-card:nth-child(7)  { background: linear-gradient(135deg, #b3e5fc, #81d4fa); }
+.category-card:nth-child(8)  { background: linear-gradient(135deg, #d1c4e9, #b39ddb); }
+.category-card:nth-child(9)  { background: linear-gradient(135deg, #b2dfdb, #80cbc4); }
+.category-card:nth-child(10) { background: linear-gradient(135deg, #f0f4c3, #e6ee9c); }
+.category-card:nth-child(11) { background: linear-gradient(135deg, #c5cae9, #9fa8da); }
+.category-card:nth-child(12) { background: linear-gradient(135deg, #f8bbd0, #f48fb1); }
+.category-card:nth-child(13) { background: linear-gradient(135deg, #d7ccc8, #bcaaa4); }
+.category-card:nth-child(14) { background: linear-gradient(135deg, #b2ebf2, #80deea); }
+.category-card:nth-child(15) { background: linear-gradient(135deg, #c8e6c9, #a5d6a7); }
+.category-card:nth-child(16) { background: linear-gradient(135deg, #bbdefb, #90caf9); }
+.category-card:nth-child(17) { background: linear-gradient(135deg, #dcedc8, #c5e1a5); }
 
 /* دکمه‌های پایین صفحه اصلی */
 .bottom-actions {
@@ -328,4 +350,67 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.details-list {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 13px 16px;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 14px;
+}
+
+.detail-item:nth-child(even) {
+  background: #f8f9fa;
+}
+
+.detail-item .label {
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.detail-item .value {
+  color: #555;
+  text-align: left;
+  max-width: 55%;
+}
+
+.btn-close {
+  width: 100%;
+  background: #3498db;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 24px;
+  cursor: pointer;
+}
+
+/* کارت موجودی کم */
+.low-stock-card {
+  background: #fff5f5;
+  border: 2px solid #e74c3c;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.low-stock-card h3 {
+  color: #c0392b;
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.low-stock-card p {
+  font-size: 13px;
+  margin: 4px 0;
+  color: #555;
 }
