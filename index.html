@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>موجودی قطعات الکترونیکی</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+</head>
+<body>
+
+  <!-- ==================== صفحه اصلی ==================== -->
+  <div id="home-screen" class="screen active">
+    <div class="header">
+      <h1>موجودی قطعات الکترونیکی</h1>
+    </div>
+
+    <div class="categories-grid" id="categories-grid">
+      <!-- کارت‌های دسته‌بندی اینجا با جاوااسکریپت ساخته می‌شن -->
+    </div>
+
+    <div class="bottom-actions">
+      <button class="btn-warning" onclick="showLowStock()">
+        ⚠️ هشدار موجودی کم
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== صفحه لیست یک دسته ==================== -->
+  <div id="category-screen" class="screen">
+    <div class="header">
+      <button class="btn-back" onclick="goHome()">←</button>
+      <h1 id="category-title">مقاومت‌ها</h1>
+    </div>
+
+    <div class="search-bar">
+      <input type="text" id="search-input" placeholder="جستجو (نام، مقدار، توان)..." oninput="searchComponents()" />
+      <button class="btn-add" onclick="openForm()">+ افزودن قطعه</button>
+    </div>
+
+    <div id="components-list" class="components-list">
+      <!-- کارت‌های دینامیکی اینجا ساخته می‌شن -->
+    </div>
+  </div>
+
+  <!-- ==================== فرم افزودن / ویرایش ==================== -->
+  <div id="form-screen" class="screen">
+    <div class="header">
+      <button class="btn-back" onclick="closeForm()">←</button>
+      <h1 id="form-title">افزودن قطعه</h1>
+    </div>
+
+    <div class="form-container">
+      <div class="image-upload">
+        <div id="image-preview" class="image-preview">بدون عکس</div>
+        <label class="btn-image">
+          انتخاب عکس
+          <input type="file" id="image-input" accept="image/*" hidden onchange="previewImage(event)" />
+        </label>
+      </div>
+
+      <div class="form-group">
+        <label>نام قطعه:</label>
+        <input type="text" id="f-name" />
+      </div>
+      <div class="form-group">
+        <label>مقدار / ظرفیت:</label>
+        <input type="text" id="f-value" />
+      </div>
+      <div class="form-group">
+        <label>نوع قطعه:</label>
+        <input type="text" id="f-type" />
+      </div>
+      <div class="form-group">
+        <label>توان:</label>
+        <input type="text" id="f-power" />
+      </div>
+      <div class="form-group">
+        <label>ولتاژ:</label>
+        <input type="text" id="f-voltage" />
+      </div>
+      <div class="form-group">
+        <label>تلورانس:</label>
+        <input type="text" id="f-tolerance" />
+      </div>
+      <div class="form-group">
+        <label>نوع پکیج:</label>
+        <input type="text" id="f-package" />
+      </div>
+      <div class="form-group">
+        <label>دمای کاری:</label>
+        <input type="text" id="f-temp" />
+      </div>
+      <div class="form-group">
+        <label>موجودی:</label>
+        <input type="number" id="f-stock" min="0" />
+      </div>
+      <div class="form-group">
+        <label>جریان:</label>
+        <input type="text" id="f-current" />
+      </div>
+      <div class="form-group">
+        <label>محل نگهداری:</label>
+        <input type="text" id="f-location" />
+      </div>
+      <div class="form-group">
+        <label>توضیحات:</label>
+        <textarea id="f-description" rows="3"></textarea>
+      </div>
+
+      <button class="btn-save" onclick="saveComponent()">ذخیره</button>
+    </div>
+  </div>
+
+  <!-- ==================== صفحه جزییات ==================== -->
+  <div id="details-screen" class="screen">
+    <div class="header">
+      <h1>جزییات قطعه</h1>
+    </div>
+
+    <div class="details-container">
+      <div id="details-image" class="details-image">بدون عکس</div>
+
+      <div class="details-list" id="details-list">
+        <!-- آیتم‌ها اینجا ساخته می‌شن -->
+      </div>
+
+      <button class="btn-close" onclick="closeDetails()">بستن صفحه</button>
+    </div>
+  </div>
+
+  <!-- ==================== صفحه هشدار موجودی کم ==================== -->
+  <div id="lowstock-screen" class="screen">
+    <div class="header">
+      <button class="btn-back" onclick="goHome()">←</button>
+      <h1>هشدار موجودی کم</h1>
+    </div>
+
+    <div id="lowstock-list" class="components-list">
+      <!-- کارت‌های موجودی کم اینجا -->
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
