@@ -3,23 +3,59 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>موجودی قطعات</title>
-  <link rel="stylesheet" href="style.css">
+  <title>موجودی قطعات الکترونیکی</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Tahoma, sans-serif; }
+    body { background: #f0f2f5; }
+    .header { background: #4caf50; color: white; padding: 18px; text-align: center; font-size: 18px; font-weight: bold; }
+    .categories-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 16px; }
+    .category-card { background: linear-gradient(135deg, #fff9c4, #ffe082); border-radius: 16px; padding: 20px 8px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); min-height: 90px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #c0392b; font-size: 14px; }
+    .category-card:nth-child(2) { background: linear-gradient(135deg, #bbdefb, #90caf9); }
+    .category-card:nth-child(3) { background: linear-gradient(135deg, #f8bbd0, #f48fb1); }
+    .category-card:nth-child(4) { background: linear-gradient(135deg, #ffccbc, #ffab91); }
+    .category-card:nth-child(5) { background: linear-gradient(135deg, #c8e6c9, #a5d6a7); }
+    .category-card:nth-child(6) { background: linear-gradient(135deg, #e1bee7, #ce93d8); }
+    .category-card:nth-child(7) { background: linear-gradient(135deg, #b3e5fc, #81d4fa); }
+    .category-card:nth-child(8) { background: linear-gradient(135deg, #d1c4e9, #b39ddb); }
+    .category-card:nth-child(9) { background: linear-gradient(135deg, #b2dfdb, #80cbc4); }
+    .category-card:nth-child(10) { background: linear-gradient(135deg, #f0f4c3, #e6ee9c); }
+    .category-card:nth-child(11) { background: linear-gradient(135deg, #c5cae9, #9fa8da); }
+    .category-card:nth-child(12) { background: linear-gradient(135deg, #f8bbd0, #f48fb1); }
+    .category-card:nth-child(13) { background: linear-gradient(135deg, #d7ccc8, #bcaaa4); }
+    .category-card:nth-child(14) { background: linear-gradient(135deg, #b2ebf2, #80deea); }
+    .category-card:nth-child(15) { background: linear-gradient(135deg, #c8e6c9, #a5d6a7); }
+    .category-card:nth-child(16) { background: linear-gradient(135deg, #bbdefb, #90caf9); }
+    .category-card:nth-child(17) { background: linear-gradient(135deg, #dcedc8, #c5e1a5); }
+    .bottom-actions { padding: 20px; text-align: center; }
+    .btn-warning { background: #e74c3c; color: white; border: none; padding: 13px 30px; border-radius: 30px; font-size: 15px; font-weight: bold; }
+  </style>
 </head>
 <body>
 
-  <div id="home-screen" class="screen active">
-    <div class="header green">
-      <h1>موجودی قطعات الکترونیکی</h1>
-    </div>
+  <div class="header">موجودی قطعات الکترونیکی</div>
 
-    <div class="categories-grid" id="categories-grid"></div>
+  <div class="categories-grid" id="categories-grid"></div>
 
-    <div class="bottom-actions">
-      <button class="btn-warning" onclick="alert('هشدار موجودی کم')">هشدار موجودی کم</button>
-    </div>
+  <div class="bottom-actions">
+    <button class="btn-warning">هشدار موجودی کم</button>
   </div>
 
-  <script src="app.js"></script>
+  <script>
+    const categories = [
+      'مقاومت', 'خازن', 'کریستال اسیلاتور', 'دیود', 'ترانزیستور',
+      'رله', 'فیوز', 'رگولاتور', 'سلف', 'آی سی',
+      'سنسور', 'میکروفون', 'انواع کلید', 'اپتوکوپلر', 'انواع ترمینال',
+      'انواع USB', 'سایر قطعات'
+    ];
+
+    const grid = document.getElementById('categories-grid');
+    categories.forEach(name => {
+      const card = document.createElement('div');
+      card.className = 'category-card';
+      card.textContent = name;
+      grid.appendChild(card);
+    });
+  </script>
+
 </body>
 </html>
