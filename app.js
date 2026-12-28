@@ -94,9 +94,9 @@ function renderComponents(filter = '') {
         </div>
       </div>
       <div class="card-buttons">
-        <button class="btn-delete" onclick="deleteComponent('${comp.id}')">🗑 حذف</button>
-        <button class="btn-edit" onclick="editComponent('${comp.id}')">✏️ ویرایش</button>
-        <button class="btn-details" onclick="showDetails('${comp.id}')">🔍 جزئیات بیشتر</button>
+        <button class="btn-delete" onclick="deleteComponent('${comp.id}')">حذف</button>
+        <button class="btn-edit" onclick="editComponent('${comp.id}')">ویرایش</button>
+        <button class="btn-details" onclick="showDetails('${comp.id}')">جزئیات بیشتر</button>
       </div>
     `;
     list.appendChild(card);
@@ -275,4 +275,5 @@ function showLowStock() {
   showScreen('lowstock-screen');
 }
 
+// شروع
 renderCategories();
